@@ -1,5 +1,4 @@
-<img width="2538" height="1352" alt="image" src="https://github.com/user-attachments/assets/5e91c66b-54fd-4d01-aff0-0b31856b5326" /><img width="2538" height="1352" alt="image" src="https://github.com/user-attachments/assets/476cae7f-584a-456d-9c0e-f10099033d61" /># Proveeksamen-Uke50-FjordTek
-## Prøveeksamen uke 50 – Web, database, integrasjon og selvstendig drift av FjordTek-servermiljø.
+<img width="2555" height="1346" alt="image" src="https://github.com/user-attachments/assets/c3a9efda-f382-47f9-8add-df0c522536eb" />## Prøveeksamen uke 50 – Web, database, integrasjon og selvstendig drift av FjordTek-servermiljø.
 
 ## Sjekkpunkt A – Kort helsesjekk av uke 49-miljøet
 
@@ -174,6 +173,64 @@ ER-modellen viser hvordan kunder, supportsaker, ansatte og kategorier henger sam
 <img width="1045" height="937" alt="image" src="https://github.com/user-attachments/assets/1c7d5a0f-4f9e-42e6-8581-563eb1230ab8" />
 
 <img width="1049" height="892" alt="image" src="https://github.com/user-attachments/assets/4db00d0c-ba29-4f33-a91c-62534635a7ea" />
+
+Installasjon og konfigurering av IIS
+
+Jeg installerte Web Server (IIS) på SERVER01 gjennom Server Manager. Deretter opprettet jeg en enkel HTML-nettside for FjordTek Support i mappen C:\inetpub\wwwroot.
+
+DNS-konfigurasjon
+
+Jeg opprettet en DNS A-record med følgende informasjon:
+
+Navn: support
+
+Domene: fjordtek.test
+
+FQDN: support.fjordtek.test
+
+IP-adresse: 192.168.1.104
+
+Testing og verifisering
+
+Jeg testet nettsiden både lokalt på SERVER01 og fra CLIENT01. Jeg brukte også nslookup support.fjordtek.test for å kontrollere at DNS returnerte riktig IP-adresse.
+
+Nettsiden fungerte både med IP-adresse og DNS-navn.
+
+Dokumentasjon
+
+
+
+Sikkerhet
+
+Nettsiden bruker HTTP på port 80. HTTP krypterer ikke kommunikasjonen. I et produksjonsmiljø bør HTTPS brukes for å beskytte informasjonen.
+
+Konklusjon
+
+IIS og DNS fungerer som forventet. CLIENT01 kan åpne FjordTek Support ved hjelp av DNS-navnet support.fjordtek.test.
+
+## Sjekkpunkt D – bygg databasen fra ditt eget ER-diagram
+
+## Steg 1 – få lokal databaseforbindelse
+
+<img width="2555" height="1346" alt="image" src="https://github.com/user-attachments/assets/aafd60d3-42cd-4808-9121-cf20853af210" />
+
+<img width="2545" height="1367" alt="image" src="https://github.com/user-attachments/assets/5318d799-acfa-416c-ac48-116e2de49a85" />
+
+Steg 1 – Få lokal databaseforbindelse
+
+Jeg installerte SQL Server 2025 Express og SQL Server Management Studio (SSMS) på SERVER01.
+
+Jeg kontrollerte at tjenesten SQL Server (SQLEXPRESS) hadde status Running.
+
+Jeg koblet til lokalt med localhost\SQLEXPRESS og Windows Authentication med administratorkontoen.
+
+Ved første tilkobling fikk jeg en sertifikatfeil. Etter feilsøking fungerte tilkoblingen.
+
+Jeg testet lokal tilkobling først for å sikre at SQL Server fungerte før jeg begynte med nettverkstilgang.
+
+Resultat: Lokal tilkobling fungerer.
+
+
 
 
 
