@@ -1,4 +1,4 @@
-<img width="2555" height="1346" alt="image" src="https://github.com/user-attachments/assets/c3a9efda-f382-47f9-8add-df0c522536eb" />## Prøveeksamen uke 50 – Web, database, integrasjon og selvstendig drift av FjordTek-servermiljø.
+
 
 ## Sjekkpunkt A – Kort helsesjekk av uke 49-miljøet
 
@@ -229,6 +229,612 @@ Ved første tilkobling fikk jeg en sertifikatfeil. Etter feilsøking fungerte ti
 Jeg testet lokal tilkobling først for å sikre at SQL Server fungerte før jeg begynte med nettverkstilgang.
 
 Resultat: Lokal tilkobling fungerer.
+
+## Steg 2 – opprett databasen
+
+<img width="2547" height="1369" alt="image" src="https://github.com/user-attachments/assets/de272e58-f98d-4736-ae33-0121334a7dd6" />
+
+Jeg opprettet databasen FjordTek i SQL Server Management Studio (SSMS). Jeg brukte mitt eget ER-diagram fra sjekkpunkt B som fasit.
+
+Tabellstruktur
+
+Databasen inneholder fire tabeller:
+
+| Tabell | Primærnøkkel | Fremmednøkkel |
+|---|---|---|
+| Kunde | kunde_id | Ingen |
+| Ansatt | ansatt_id | Ingen |
+| Kategori | kategori_id | Ingen |
+| Supportsak | sak_id | kunde_id, ansatt_id, kategori_id |
+
+Datatyper
+
+Jeg brukte følgende datatyper:
+
+- INT for ID-er og nøkler.
+- VARCHAR for navn, e-post, telefon, tittel og status.
+- TEXT for beskrivelse.
+- DATETIME for opprettelsesdato.
+
+ Relasjoner
+
+Jeg kontrollerte at fremmednøklene i Supportsak peker til riktige primærnøkler i Kunde, Ansatt og Kategori.
+
+En kunde kan ha flere supportsaker. En ansatt kan behandle flere supportsaker, og en kategori kan inneholde flere supportsaker.
+
+Hver supportsak må ha en kunde, mens ansatt og kategori kan være tomme.
+
+Testdata
+
+Jeg la inn 3 kunder, 2 ansatte, 3 kategorier og 3 supportsaker.
+
+Jeg brukte SELECT og JOIN for å kontrollere testdataene og sammenhengen mellom tabellene.
+
+ Sammenligning med ER-diagram
+
+Jeg sammenlignet tabellene, primærnøklene, fremmednøklene, datatypene og relasjonene med ER-diagrammet.
+
+Jeg fant ingen avvik mellom modellen og databasestrukturen. Det var derfor ikke nødvendig å endre databasen eller ER-diagrammet.
+
+Konklusjon
+
+Databasen fungerer som forventet og samsvarer med ER-diagrammet.
+
+## Steg 3 – legg inn testdata
+
+<img width="2539" height="1354" alt="image" src="https://github.com/user-attachments/assets/fb0c6b97-dfaa-45a9-811f-34460f79ad22" />
+
+Jeg brukte INSERT INTO for å legge inn testdata i FjordTek-databasen.
+
+ Oversikt over testdata
+
+| Tabell | Antall rader |
+|---|---:|
+| Kunde | 3 |
+| Ansatt | 2 |
+| Kategori | 3 |
+| Supportsak | 4 |
+| Totalt | 12 |
+
+Jeg brukte fiktive kunde- og ansattopplysninger for å beskytte personvernet.
+
+Kontroll av én-til-mange-relasjon
+
+Jeg la inn en ekstra supportsak med tittelen Skriverproblem for Testkunde 1.
+
+Jeg brukte LEFT JOIN, COUNT og GROUP BY for å kontrollere hvor mange supportsaker hver kunde har.
+
+Resultatet viste:
+
+- Testkunde 1 har 2 supportsaker.
+- Testkunde 2 har 1 supportsak.
+- Testkunde 3 har 1 supportsak.
+
+Dette bekrefter at én-til-mange-relasjonen mellom Kunde og Supportsak fungerer.
+
+Kontroll av fremmednøkler
+
+Jeg brukte LEFT JOIN for å kontrollere sammenhengen mellom Supportsak, Kunde, Ansatt og Kategori.
+
+Resultatet viste at alle fire supportsakene peker til eksisterende kunder, ansatte og kategorier.
+
+ Konklusjon
+
+Databasen inneholder nok testdata til å teste relasjonene og SQL-spørringene. Alle kontrollene ga forventet resultat.
+
+## Steg 4 – vis at dataene kan brukes
+
+<img width="2557" height="1359" alt="image" src="https://github.com/user-attachments/assets/4e720e9b-3d57-4586-9a59-106f397db705" />
+
+Jeg gjennomførte fire forskjellige SQL-spørringer for å kontrollere at dataene i FjordTek-databasen kan brukes.
+
+SELECT
+
+Jeg brukte SELECT * FROM Kunde for å vise alle kundene i databasen.
+
+Resultatet viste tre kunder med kunde-ID, navn, e-post og telefonnummer.
+
+ SELECT med WHERE
+
+Jeg brukte WHERE status = 'Open' for å vise bare åpne supportsaker.
+
+Resultatet viste to åpne supportsaker før oppdateringen.
+
+WHERE brukes til å filtrere data uten å endre innholdet i databasen.
+
+INNER JOIN
+
+Jeg brukte INNER JOIN for å koble sammen Kunde og Supportsak.
+
+Tabeller: Kunde og Supportsak.
+
+Primærnøkkel (PK): Kunde.kunde_id.
+
+Fremmednøkkel (FK): Supportsak.kunde_id.
+
+Disse feltene kan kobles sammen fordi fremmednøkkelen i Supportsak peker til primærnøkkelen i Kunde.
+
+Dette samsvarer med én-til-mange-relasjonen i ER-diagrammet. Én kunde kan ha flere supportsaker.
+
+Resultatet viste fire supportsaker med riktig kundenavn og status.
+
+4. Kontrollert UPDATE
+
+Jeg valgte supportsaken Skriverproblem med sak_id = 4.
+
+Jeg fulgte en trygg arbeidsmetode:
+
+Brukte SELECT for å kontrollere raden.
+
+Kontrollerte at status var Open.
+
+Brukte UPDATE med WHERE sak_id = 4.
+
+Kontrollerte at SQL Server viste «1 row affected».
+
+Brukte SELECT igjen for å bekrefte endringen.
+
+Supportsak
+
+Før UPDATE
+
+Etter UPDATE
+
+Skriverproblem
+
+Open
+
+Lukket
+
+Hvorfor er UPDATE uten WHERE farlig?
+
+En UPDATE uten WHERE kan endre alle radene i tabellen. Dette kan føre til feil i databasen og tap av korrekt informasjon.
+
+Ved å bruke primærnøkkelen sak_id i WHERE sikret jeg at bare én bestemt supportsak ble endret.
+
+Konklusjon
+
+Alle fire SQL-spørringene fungerte som forventet. Jeg har vist at dataene kan hentes, filtreres, kobles sammen og oppdateres på en kontrollert måte.
+
+## Steg 5 – kontroller databasen
+
+<img width="2559" height="1393" alt="image" src="https://github.com/user-attachments/assets/5afeea28-2b71-495c-9a27-ad33b2229627" />
+
+Jeg gjennomførte en avsluttende kontroll av FjordTek-databasen for å sikre at grunnoppgaven fungerer som forventet.
+
+Kontrollresultater
+
+| Kontroll | Resultat |
+|---|---|
+| SQL Server kjører | OK |
+| Databasen kan åpnes | OK |
+| Tabellene følger ER-diagrammet | OK |
+| PK og FK fungerer | OK |
+| Testdata finnes | OK |
+| SELECT fungerer | OK |
+| WHERE fungerer | OK |
+| JOIN fungerer | OK |
+| UPDATE endrer riktig rad | OK |
+
+Databasen inneholder totalt 12 rader med testdata fordelt på fire tabeller.
+
+Jeg kontrollerte også at supportsaken Skriverproblem fortsatt hadde status Lukket etter oppdateringen.
+
+Sammenheng mellom krav og ferdig database
+
+Kravspesifikasjon → ER-diagram → Tabeller → PK/FK → Data → SQL
+
+- **Kravspesifikasjon:** Beskriver hva supportsystemet skal inneholde.
+- **ER-diagram:** Viser hvordan databasen skal bygges opp.
+- **Tabeller:** Lagrer informasjon om kunder, ansatte, kategorier og supportsaker.
+- **PK/FK:** Identifiserer rader og oppretter relasjoner mellom tabellene.
+- **Data:** Gjør det mulig å teste supportsystemet.
+- **SQL:** Brukes til å hente, filtrere, koble sammen og oppdatere data.
+
+Avvik og reparasjoner
+
+Jeg fant ingen avvik under den avsluttende kontrollen. Det var ikke nødvendig å gjøre flere endringer.
+
+Konklusjon
+
+Jeg har installert SQL Server, opprettet en database basert på mitt eget ER-diagram, lagt inn testdata og gjennomført nødvendige SQL-spørringer.
+
+Databasen fungerer lokalt på SERVER01 og oppfyller kravene i grunnoppgaven.
+
+## Gi AD-gruppen tilgang til SQL Server
+
+<img width="2554" height="1336" alt="image" src="https://github.com/user-attachments/assets/7d1208b9-06dd-4587-bc25-19a159b90778" />
+
+<img width="2559" height="1363" alt="image" src="https://github.com/user-attachments/assets/f970853d-73d1-4b9b-9f85-1388c0b56743" />
+
+<img width="2541" height="1411" alt="image" src="https://github.com/user-attachments/assets/c24cc7e6-7ca0-49d2-ba6b-aafccf190246" />
+
+<img width="1059" height="884" alt="image" src="https://github.com/user-attachments/assets/d6e4ff21-94b9-4821-a38f-3e3f3c6818fa" />
+
+<img width="1123" height="916" alt="image" src="https://github.com/user-attachments/assets/d4d13205-2fbd-4d5a-98d9-26f736ec756e" />
+
+Jeg opprettet sikkerhetsgruppen GG-FjordTek-Database i Active Directory og la til brukeren support01.
+
+Jeg kontrollerte gruppemedlemskapet på CLIENT01 med kommandoen whoami /groups. Resultatet viste at brukeren var medlem av databasegruppen.
+
+Feilsøking og nettverk
+
+Da jeg forsøkte å koble CLIENT01 til SQL Server, fikk jeg først en tilkoblingsfeil.
+
+Jeg gjennomførte følgende feilsøking:
+
+Kontrollerte nettverksforbindelsen med ping.
+
+Aktiverte TCP/IP i SQL Server Configuration Manager.
+
+Startet SQL Server-tjenesten på nytt.
+
+Kontrollerte TCP-port 61642.
+
+Konfigurerte en brannmurregel for SQL Server.
+
+Testet forbindelsen med Test-NetConnection.
+
+Resultatet viste TcpTestSucceeded: True.
+
+Testing fra CLIENT01
+
+Siden CLIENT01 ikke hadde SSMS eller internettilgang, brukte jeg Windows PowerShell til å koble til databasen med Windows-autentisering.
+
+Jeg testet tilkoblingen med brukeren FJORDTEK\support01.
+
+Resultater:
+
+SQL-tilkobling: Open.
+
+Nettverksforbindelse: Vellykket.
+
+SQL-spørring: Vellykket.
+
+Resultat fra SQL-spørringen: 3.
+
+Sikkerhet
+
+Jeg brukte en sikkerhetsgruppe i Active Directory for å administrere databasetilgangen. Dette gjør tilgangsstyringen enklere og mer oversiktlig.
+
+Konklusjon
+
+Jeg har installert, konfigurert og testet SQL Server. Databasen fungerer lokalt på SERVER01 og kan nås fra CLIENT01.
+
+Jeg fant en tilkoblingsfeil, gjennomførte systematisk feilsøking og løste problemet.
+
+
+## Test tilgangsmodellen
+
+<img width="1119" height="905" alt="image" src="https://github.com/user-attachments/assets/2db472dc-e2ba-429c-8cea-c818d0dde122" />
+
+### Test av tilgangsmodellen
+
+**Test 1 – Bruker i gruppen**
+
+Jeg logget inn på CLIENT01 med brukeren `support01`, som er medlem av `GG-FjordTek-Database`.
+
+Tilkoblingen til databasen fungerte, og SQL-spørringen returnerte resultatet 3.
+
+Resultat: Bestått.
+
+**Test 2 – Bruker utenfor gruppen**
+
+Jeg logget inn på CLIENT01 med brukeren `adm02`, som ikke er medlem av databasegruppen.
+
+Da jeg forsøkte å koble til databasen, ble tilgangen avvist med feilmeldingen «Login failed».
+
+Resultat: Bestått.
+
+### Forklaring av tilgangsmodellen
+
+Bruker → GG-FjordTek-Database → Windows Authentication → SQL Server login → Database user → Database-rettigheter.
+
+Windows Authentication identifiserer domenebrukeren. SQL Server bruker gruppens login og tilhørende databasebruker til å gi tildelte rettigheter.
+
+Testene viser at brukeren i gruppen fikk tilgang, mens brukeren utenfor gruppen ble avvist.
+
+**Konklusjon:** Tilgangsmodellen fungerer som forventet.
+
+## Utvidet nivå – SQL lokalt
+
+### Utvidelse av ER-modellen
+
+Jeg utvidet ER-modellen med tabellen Kategori. Dette gjør det enklere å organisere supportsaker etter ulike kategorier, for eksempel nettverk, maskinvare og programvare.
+
+ Forskjellen mellom databaseroller
+
+- **db_datareader:** Gir tilgang til å lese data.
+- **db_datawriter:** Gir tilgang til å legge til, endre og slette data.
+- **db_owner:** Gir full kontroll over databasen.
+
+Brukere bør bare få de rettighetene de trenger for å utføre arbeidsoppgavene sine. Dette kalles prinsippet om minste privilegium.
+
+Dataminimering
+
+Databasen inneholder bare opplysninger som er relevante for supportsystemet. Jeg har ikke inkludert fødselsnummer, passord eller andre unødvendige personopplysninger.
+
+Jeg brukte fiktive testdata i stedet for ekte kundeopplysninger.
+
+Databaseadministrator og vanlig databasebruker
+
+En databaseadministrator har ansvar for administrasjon, sikkerhet, vedlikehold og tilgangsstyring.
+
+En vanlig databasebruker skal bare ha tilgang til funksjonene og opplysningene som er nødvendige for arbeidet.
+
+Integrasjon med Active Directory
+
+Jeg opprettet sikkerhetsgruppen GG-FjordTek-Database og testet tilgangsmodellen fra CLIENT01.
+
+Brukeren support01 fikk tilgang til databasen, mens brukeren adm02, som ikke var medlem av gruppen, ble avvist.
+
+Dette viser hvordan Active Directory og SQL Server kan samarbeide om sikker tilgangsstyring.
+
+
+
+## Sjekkpunkt E – SQL Server som nettverkstjeneste
+
+Målet var å gjøre SQL Server tilgjengelig fra CLIENT01 over nettverket.
+
+### TCP/IP-konfigurasjon
+
+Jeg åpnet SQL Server Configuration Manager og aktiverte TCP/IP under Protocols for SQLEXPRESS. Deretter startet jeg SQL Server-tjenesten på nytt.
+
+### TCP-port
+
+Jeg undersøkte TCP/IP Properties under IP Addresses og IPAll.
+
+SQL Server brukte den dynamiske TCP-porten 61642.
+
+Jeg kontrollerte at serveren lyttet på porten med PowerShell:
+
+`Get-NetTCPConnection -LocalPort 61642 -State Listen`
+
+Resultatet viste Listen.
+
+### Windows Firewall
+
+Jeg konfigurerte en innkommende brannmurregel for TCP-port 61642 slik at CLIENT01 kunne kommunisere med SQL Server.
+
+### Navneoppslag og nettverk
+
+Jeg testet forbindelsen fra CLIENT01 med:
+
+`ping SERVER01`
+
+SERVER01 ble identifisert som server01.fjordtek.test med IP-adressen 192.168.1.104. Ping-testen viste 0 % pakketap.
+
+### Porttest fra CLIENT01
+
+Jeg brukte følgende kommando:
+
+`Test-NetConnection 192.168.1.104 -Port 61642`
+
+Resultat: TcpTestSucceeded: True.
+
+Dette bekreftet at CLIENT01 kunne nå SQL Server-porten over nettverket.
+
+### Tilkobling fra klientverktøy
+
+CLIENT01 hadde ikke SSMS eller internettilgang. Derfor brukte jeg Windows PowerShell som klientverktøy.
+
+Jeg koblet til databasen med Windows Authentication og brukeren support01.
+
+Resultatet viste Open, og en SQL-spørring returnerte resultatet 3.
+
+### Avvik og reparasjoner
+
+Den første tilkoblingen mislyktes. Jeg gjennomførte systematisk feilsøking ved å kontrollere nettverk, TCP/IP, SQL Server-tjenesten, TCP-port og Windows Firewall.
+
+Etter konfigurasjonen fungerte tilkoblingen ved bruk av serverens IP-adresse og TCP-port.
+
+### Sammenheng mellom tjenestene
+
+CLIENT01 → DNS → IP → TCP-port → Windows Firewall → SQL Server → Database.
+
+DNS oversetter servernavnet til en IP-adresse. TCP-porten identifiserer SQL Server-tjenesten. Brannmuren kontrollerer nettverkstilgangen, mens SQL Server kontrollerer brukerens identitet og databaserettigheter.
+
+### Refleksjon
+
+Port 61642 er en dynamisk port og kan endres. En fast TCP-port kan gjøre brannmurkonfigurasjon og videre drift mer forutsigbar.
+
+### Konklusjon
+
+SQL Server fungerer som en nettverkstjeneste. CLIENT01 kan koble til databasen på SERVER01 og gjennomføre SQL-spørringer.
+
+## Stoppregel – sjekkpunkt E
+
+<img width="2521" height="1354" alt="image" src="https://github.com/user-attachments/assets/612ee890-3e62-4ba6-a2cd-a21597a17944" />
+
+### Kontroll av kryptert SQL-tilkobling
+
+Jeg brukte `sys.dm_exec_connections` i SSMS for å kontrollere kryptering, autentisering og nettverkstilkobling.
+
+**Resultat fra CLIENT01:**
+
+- Client IP: 192.168.1.109
+- Net transport: TCP
+- Auth scheme: NTLM
+- Encrypt option: FALSE
+
+Resultatet viser at CLIENT01 kommuniserer med SQL Server over TCP og bruker Windows Authentication. Forbindelsen er ikke kryptert.
+
+I et produksjonsmiljø bør SQL-forbindelsen sikres med TLS og et gyldig sertifikat.
+
+
+## Sjekkpunkt F – velg ett integrasjonsspor
+
+## Spor 1 – identitet og web
+
+<img width="1057" height="902" alt="image" src="https://github.com/user-attachments/assets/2860be72-b740-4092-b152-9e413ed233e4" />
+
+<img width="1051" height="952" alt="image" src="https://github.com/user-attachments/assets/4c9130c1-cd2a-49b5-b407-c35f4085c30a" />
+
+Jeg valgte spor 1 for å integrere Active Directory med IIS. Målet var å sikre den interne nettsiden slik at bare brukere med riktig gruppemedlemskap får tilgang.
+
+### Konfigurasjon av IIS
+
+Jeg konfigurerte følgende på SERVER01:
+
+- Windows Authentication ble aktivert.
+- Anonymous Authentication ble deaktivert.
+- URL Authorization ble brukt til tilgangsstyring.
+- Standardregelen «Allow All Users» ble fjernet.
+- En ny Allow-regel ble opprettet for FJORDTEK\GG-Support.
+
+Tilgangen til nettsiden styres dermed gjennom gruppemedlemskap i Active Directory.
+
+### Test 1 – Bruker med tilgang
+
+Jeg logget inn på CLIENT01 med brukeren support01.
+
+Jeg brukte kommandoen `whoami /groups` for å kontrollere gruppemedlemskapet. Brukeren var medlem av GG-Support.
+
+Deretter åpnet jeg http://support.fjordtek.test og logget inn med domenebrukeren.
+
+**Resultat:** Nettsiden åpnet seg som forventet. Brukeren fikk tilgang.
+
+### Test 2 – Bruker uten tilgang
+
+Jeg logget inn på CLIENT01 med brukeren adm02, som ikke er medlem av GG-Support.
+
+Jeg forsøkte å åpne den samme nettsiden med denne domenebrukeren.
+
+**Resultat:** Brukeren fikk ikke tilgang, og innloggingsvinduet kom tilbake.
+
+### Testresultater
+
+| Bruker | Medlem av GG-Support | Resultat |
+|---|---|---|
+| support01 | Ja | Tilgang godkjent |
+| adm02 | Nei | Tilgang avvist |
+
+### Autentisering og autorisasjon
+
+**Autentisering:** Kontrollerer hvem brukeren er. Windows Authentication brukes til å bekrefte brukerens identitet gjennom domenet.
+
+**Autorisasjon:** Bestemmer hvilke ressurser brukeren har tilgang til. IIS kontrollerer om brukeren er medlem av GG-Support.
+
+En bruker kan ha gyldig brukernavn og passord uten å ha tilgang til nettsiden.
+
+### Tilgangsmodell
+
+Bruker → Active Directory → Windows Authentication → IIS Authorization Rules → Tilgang eller avvisning.
+
+### Sikkerhet
+
+Jeg brukte gruppebasert tilgangsstyring i stedet for å gi rettigheter til hver enkelt bruker. Dette gjør administrasjonen enklere og reduserer risikoen for uautorisert tilgang.
+
+Løsningen følger prinsippet om minste privilegium.
+
+Nettsiden bruker HTTP i testmiljøet. I et produksjonsmiljø bør HTTPS brukes for å beskytte kommunikasjonen.
+
+### Konklusjon
+
+Jeg har integrert Active Directory med IIS og begrenset tilgangen til den interne nettsiden.
+
+Begge brukertestene ga forventet resultat. En bruker med riktig gruppemedlemskap fikk tilgang, mens en bruker utenfor gruppen ble avvist.
+
+## Spor 2 – web og database
+
+<img width="2549" height="1440" alt="image" src="https://github.com/user-attachments/assets/ddc0fced-ab18-426f-8f43-84d78674722d" />
+
+<img width="1909" height="1012" alt="image" src="https://github.com/user-attachments/assets/c24c5d37-48b7-404b-ab2a-0f55fa0fe42c" />
+
+<img width="2560" height="1377" alt="image" src="https://github.com/user-attachments/assets/e0e70027-65b9-418e-bdcd-d0cf131a6b9e" />
+
+<img width="1006" height="835" alt="image" src="https://github.com/user-attachments/assets/42f30241-42c7-448a-8318-0c691ac1678c" />
+
+<img width="2549" height="1428" alt="image" src="https://github.com/user-attachments/assets/103594d8-e8fc-42d6-957f-ab1ab78d33b6" />
+
+## Spor 2 – Web og database
+
+### Oppsett av backend
+
+Jeg installerte ASP.NET 4.8 på SERVER01 og opprettet en enkel backend med filen `supportsaker.aspx` i IIS.
+
+Backend kobler seg til FjordTek-databasen i SQL Server og kjører følgende SQL-spørring:
+
+`SELECT COUNT(*) FROM dbo.Supportsak;`
+
+### Sikkerhet og tilgangsstyring
+
+- Jeg brukte Windows Authentication.
+- Backend bruker IIS ApplicationPoolIdentity.
+- Jeg ga applikasjonen SELECT-rettighet på tabellen Supportsak.
+- Databasepassord og administratorkonto brukes ikke i frontend-koden.
+- Løsningen følger prinsippet om minste privilegium.
+
+### Testing
+
+Jeg testet backend fra CLIENT01 med adressen:
+
+`http://support.fjordtek.test/supportsaker.aspx`
+
+Nettsiden viste 4 supportsaker. Jeg kontrollerte resultatet direkte i SQL Server Management Studio, som også viste 4 supportsaker.
+
+### Resultat
+
+Backend kommuniserer med databasen og viser riktig resultat på nettsiden.
+
+### Forbedringsmuligheter
+
+I et produksjonsmiljø ville jeg brukt HTTPS for å kryptere kommunikasjonen mellom klienten og webserveren.
+
+## Viderekommet – kombiner sporene
+
+<img width="1022" height="864" alt="image" src="https://github.com/user-attachments/assets/b662a533-69df-43a7-8625-a53ab7e97f60" />
+
+Jeg har kombinert Active Directory, IIS, backend og SQL Server i FjordTek-systemet.
+
+### Autentisering
+
+Autentisering skjer i IIS ved hjelp av Windows Authentication. Brukeren identifiseres med sin domenekonto fra Active Directory. Anonymous Authentication er deaktivert.
+
+### Autorisasjon
+
+Autorisasjon skjer gjennom Authorization Rules i IIS. Gruppen FJORDTEK\GG-Support har tilgang til nettsiden og backend.
+
+### Databaseforbindelse
+
+Backend er utviklet med ASP.NET og kobler seg til FjordTek-databasen i SQL Server.
+
+Backend bruker IIS Application Pool Identity (DefaultAppPool), som har SELECT-rettighet på tabellen Supportsak. Det brukes ikke databasepassord eller administratorkonto i frontend-koden.
+
+### Testing og resultat
+
+- support01 fikk tilgang til backend og kunne se antall supportsaker.
+- Ved testing med adm02 i InPrivate ble tilgangen avvist med HTTP 401.
+- Backend viste 4 supportsaker.
+- Resultatet i nettleseren samsvarte med resultatet i SQL Server.
+
+### Sikkerhet
+
+Løsningen bruker gruppebasert tilgangsstyring og prinsippet om minste privilegium. Backend har kun fått nødvendig lesetilgang til Supportsak.
+
+Nettsiden bruker HTTP i testmiljøet. I et produksjonsmiljø bør HTTPS benyttes.
+
+### Konklusjon
+
+Jeg har koblet sammen Active Directory, IIS, backend og SQL Server. Testene viser at backend kan hente informasjon fra databasen, og at tilgang kan begrenses gjennom IIS.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
