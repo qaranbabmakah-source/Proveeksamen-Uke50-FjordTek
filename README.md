@@ -947,6 +947,36 @@ Resultatet viste at både GPO-CLIENT01-Sikkerhet og Default Domain Policy fortsa
 
 Status: Godkjent.
 
+### Resultat etter omstart
+
+Etter kontrollert omstart av SERVER01 ble DNS, domenepålogging, filtilgang, GPO, IIS og SQL Server kontrollert.
+
+Under testen oppdaget jeg at Default Web Site i IIS ikke startet automatisk. Jeg endret `serverAutoStart` fra False til True og startet nettsiden manuelt.
+
+Etter reparasjonen fungerte nettsiden fra CLIENT01, og backend viste 4 supportsaker fra databasen.
+
+Automatisk oppstart er aktivert, men er ikke verifisert med en ny omstart.
+
+Alle de påkrevde funksjonskontrollene er gjennomført.
+
+## Steg 2 – Endringstest
+
+Jeg har laget en testliste for å kontrollere de nye tjenestene og endringene fra uke 2.
+
+| Test | Forventet resultat | Faktisk resultat |
+|---|---|---|
+| ER-modell og databasestruktur | Databasen samsvarer med ER-modellen. | Fire tabeller med primærnøkler og fremmednøkler ble opprettet. |
+| IIS fra CLIENT01 | Nettsiden support.fjordtek.test åpnes. | Nettsiden fungerer etter reparasjon av IIS. |
+| SQL JOIN | Spørringen viser sammenhengen mellom tabellene. | JOIN-spørringen viste riktige kunder, ansatte, kategorier og supportsaker. |
+| Integrasjon med AD og IIS | Supportbrukere får tilgang, mens uvedkommende avvises. | support01 fikk tilgang, mens adm02 ble avvist under testen. |
+| Backend og SQL Server | Backend henter informasjon fra databasen. | Nettsiden viste 4 supportsaker. |
+| Restart og helsesjekk | Grunnmiljøet og de nye tjenestene fungerer etter omstart. | DNS, AD, filtilgang, GPO og SQL fungerte. IIS fungerte etter reparasjon. |
+
+### Avvik og reparasjon
+
+Etter omstart startet ikke Default Web Site automatisk. Jeg fant at `serverAutoStart` var satt til False. Jeg endret verdien til True og startet nettsiden manuelt.
+
+Nettsiden og backend fungerte etter reparasjonen. Automatisk oppstart er ikke kontrollert med en ny omstart.
 
 
 
