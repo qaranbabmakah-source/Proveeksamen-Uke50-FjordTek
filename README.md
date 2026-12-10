@@ -1,6 +1,14 @@
 
 ## Prøveeksamen – uke 50: Web, database, integrasjon og selvstendig drift
 
+## Grunnlag fra uke 49
+
+Dette prosjektet bygger videre på servermiljøet som jeg etablerte i uke 49.
+
+Jeg har beholdt eksisterende Active Directory, DNS, nettverksoppsett, brukere, sikkerhetsgrupper, filtilgang og Group Policy.
+
+I uke 50 har jeg utvidet miljøet med IIS, SQL Server, database, autentisering og integrasjon mellom tjenestene.
+
 ## Sjekkpunkt A – Kort helsesjekk av uke 49-miljøet
 
 Formålet med helsesjekken var å kontrollere at det eksisterende servermiljøet fra uke 49 fortsatt fungerer før jeg begynner med webserver, database og integrasjon.
@@ -122,6 +130,19 @@ Status: Sjekkpunkt A – Fullført.
 ## Sjekkpunkt B – ER-diagram
 
 ### ER-diagram – FjordTek supportsystem
+
+### Kravspesifikasjon – FjordTek supportsystem
+
+- Systemet skal kunne lagre kunder, ansatte, supportsaker og kategorier.
+- En kunde skal kunne ha flere supportsaker.
+- Hver supportsak skal være knyttet til én kunde.
+- En supportsak skal kunne knyttes til en ansatt og en kategori.
+- Systemet skal kunne vise åpne og lukkede supportsaker.
+- Det skal være mulig å hente, filtrere og oppdatere data med SQL.
+- Tilgang til systemet skal begrenses til autoriserte brukere.
+- Personopplysninger skal beskyttes, og unødvendige opplysninger skal ikke lagres.
+
+ER-diagrammet og databasestrukturen er bygget med utgangspunkt i disse kravene.
 
 <img width="2556" height="1331" alt="image" src="https://github.com/user-attachments/assets/c397bd2e-f9f6-4c87-8fb5-1b574898b516" />
 
@@ -971,12 +992,23 @@ Jeg har laget en testliste for å kontrollere de nye tjenestene og endringene fr
 | Integrasjon med AD og IIS | Supportbrukere får tilgang, mens uvedkommende avvises. | support01 fikk tilgang, mens adm02 ble avvist under testen. |
 | Backend og SQL Server | Backend henter informasjon fra databasen. | Nettsiden viste 4 supportsaker. |
 | Restart og helsesjekk | Grunnmiljøet og de nye tjenestene fungerer etter omstart. | DNS, AD, filtilgang, GPO og SQL fungerte. IIS fungerte etter reparasjon. |
+| SQL-nettverkstilgang | Autoriserte brukere kan koble til SQL Server fra CLIENT01. | support01 fikk tilgang og SQL-spørringen returnerte 3. adm02 ble avvist. |
+| Feilsøkingscase | Feilen identifiseres, repareres og testes på nytt. | Default Web Site var stoppet. Etter oppstart fungerte nettsiden og backend igjen. Feilscenarioet var selvlaget. |
 
 ### Avvik og reparasjon
 
 Etter omstart startet ikke Default Web Site automatisk. Jeg fant at `serverAutoStart` var satt til False. Jeg endret verdien til True og startet nettsiden manuelt.
 
 Nettsiden og backend fungerte etter reparasjonen. Automatisk oppstart er ikke kontrollert med en ny omstart.
+
+## Steg 3 – Oppdatering av dokumentasjonen
+
+Jeg har brukt dokumentasjonen fra uke 49 som grunnlag og oppdatert den med ER-diagram, kravspesifikasjon, IIS, DNS, autentisering, SQL Server, databasestruktur og nettverkstilgang.
+
+Jeg har også dokumentert begge integrasjonssporene, feilsøking, reparasjoner, restart og sluttkontroll.
+
+Grunnmiljøet er beholdt, og de nye tjenestene fungerer etter reparasjon. 
+
 
 
 
