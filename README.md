@@ -904,6 +904,58 @@ Feilscenarioet var selvlaget og kontrollert. Årsaken var derfor kjent på forh�
 
 **Status: Kontrollert feilscenario gjennomført og løst.**
 
+## Sjekkpunkt H – restart, endringstest og avslutning
+
+### Feil etter omstart
+
+Etter omstart av SERVER01 kunne ikke CLIENT01 starte. Hyper-V viste feilkoden 0x8007000E på grunn av utilstrekkelig tilgjengelig minne.
+
+Jeg undersøkte minnebruken i Task Manager og fant at 81 % av RAM var i bruk. Microsoft Edge brukte omtrent 2,96 GB RAM.
+
+Jeg lukket Microsoft Edge for å frigjøre minne og forsøkte å starte CLIENT01 på nytt.
+
+Resultat: CLIENT01 startet som forventet, uten endringer i Hyper-V-konfigurasjonen.
+
+## Kontroll av DNS og domenepålogging etter omstart
+
+<img width="1056" height="921" alt="image" src="https://github.com/user-attachments/assets/24968b44-c5b4-46a3-ac39-391351e64a3c" />
+
+Jeg logget på CLIENT01 med domenebrukeren FJORDTEK\support01.
+
+Jeg brukte whoami, nslookup og nltest for å kontrollere domenepålogging, DNS og kontakt med domenekontrolleren.
+
+Alle testene var vellykkede. CLIENT01 fant SERVER01 med IP-adressen 192.168.1.104.
+
+Resultat: DNS og domenekontakt fungerer som forventet etter omstart.
+
+## Kontroll av filtilgang etter omstart
+
+<img width="1070" height="913" alt="image" src="https://github.com/user-attachments/assets/c7d49721-07cc-4c45-8339-1839b40ae905" />
+Jeg logget inn på CLIENT01 som support01 og åpnet den delte mappen på SERVER01.
+
+Jeg opprettet en tekstfil i Test-Support01, skrev inn tekst, lagret filen og åpnet den på nytt.
+
+Resultat: Lese- og skrivetilgang fungerer etter omstart av SERVER01.
+
+## GPO-resultat etter omstart
+
+<img width="1074" height="906" alt="image" src="https://github.com/user-attachments/assets/6b670af9-bb7d-436d-b3a0-a5fc6d81dbf1" />
+
+Jeg kontrollerte gruppepolicy på CLIENT01 med kommandoen gpresult /r /scope computer.
+
+Resultatet viste at både GPO-CLIENT01-Sikkerhet og Default Domain Policy fortsatt var anvendt etter omstart av SERVER01.
+
+Status: Godkjent.
+
+
+
+
+
+
+
+
+
+
 
 
 
