@@ -819,6 +819,100 @@ Nettsiden bruker HTTP i testmiljøet. I et produksjonsmiljø bør HTTPS benyttes
 
 Jeg har koblet sammen Active Directory, IIS, backend og SQL Server. Testene viser at backend kan hente informasjon fra databasen, og at tilgang kan begrenses gjennom IIS.
 
+## Sjekkpunkt G – ukjent feilcase
+
+<img width="1035" height="915" alt="image" src="https://github.com/user-attachments/assets/89ddd125-faf4-40a4-82cd-c008756a9cca" />
+
+Sjekkpunkt G – Feilsøking
+
+Symptom
+
+Jeg opprettet et kontrollert feilscenario i testmiljøet. CLIENT01 fikk ikke tilgang til support.fjordtek.test.
+
+Nettleseren viste feilmeldingen ERR_CONNECTION_TIMED_OUT.
+
+Hypoteser
+
+Det kan være en feil i DNS som hindrer klienten i å finne webserveren.
+
+Det kan være en feil i IIS som gjør at nettsiden ikke er tilgjengelig.
+
+Jeg tester begge hypotesene før jeg gjør endringer for å rette feilen.
+
+<img width="1060" height="897" alt="image" src="https://github.com/user-attachments/assets/053f9d96-549c-4e24-a415-2c31586835d9" />
+
+<img width="1110" height="615" alt="image" src="https://github.com/user-attachments/assets/eeec1d1b-15c3-4a46-904a-f7cd33be12c1" />
+
+<img width="1036" height="853" alt="image" src="https://github.com/user-attachments/assets/ec89e6dc-a498-4cbc-a0af-9c7bbc576d64" />
+
+<img width="1044" height="882" alt="image" src="https://github.com/user-attachments/assets/a3b28ce2-1b9e-488a-b3c3-62ba3f822062" />
+
+### Tester
+
+Jeg gjennomførte følgende tester for å avgrense problemet:
+
+| Kommando | Resultat |
+|---|---|
+| nslookup support.fjordtek.test | Returnerte riktig IP-adresse: 192.168.1.104 |
+| Test-NetConnection support.fjordtek.test -Port 80 | TcpTestSucceeded: False |
+| Get-Service W3SVC | Running |
+| Get-Website | Default Web Site: Stopped |
+
+### Funn
+
+DNS fungerte som forventet, og SERVER01 svarte på ping. Klienten kunne imidlertid ikke opprette en TCP-forbindelse på port 80.
+
+IIS-tjenesten W3SVC kjørte, men Default Web Site var stoppet.
+
+Hypotese 1 ble ikke støttet av testresultatet, mens hypotese 2 ble bekreftet.
+
+### Løsning
+
+Jeg startet nettstedet på SERVER01 med følgende PowerShell-kommando:
+
+`Start-Website -Name "Default Web Site"`
+
+Deretter brukte jeg `Get-Website` for å kontrollere at statusen var endret fra Stopped til Started.
+
+### Ny test
+
+Jeg gjennomførte en ny test fra CLIENT01.
+
+- TcpTestSucceeded: True.
+- Default Web Site: Started.
+- Nettsiden og backend fungerte igjen.
+- Backend viste 4 supportsaker fra databasen.
+
+### Før og etter
+
+| Kontroll | Før | Etter |
+|---|---|---|
+| DNS | Fungerer | Fungerer |
+| Default Web Site | Stopped | Started |
+| TCP port 80 | False | True |
+| Backend | Utilgjengelig | Fungerer |
+
+### Konklusjon
+
+Jeg gjennomførte systematisk feilsøking ved å undersøke DNS, nettverk, port 80 og IIS.
+
+Testene viste at årsaken var at Default Web Site var stoppet. Etter at nettstedet ble startet, fungerte webserveren og backend igjen.
+
+Jeg løste problemet uten å endre DNS, brannmur, Active Directory eller SQL Server.
+
+Feilscenarioet var selvlaget og kontrollert. Årsaken var derfor kjent på forhånd, men øvelsen demonstrerer metoden for systematisk feilsøking.
+
+**Status: Kontrollert feilscenario gjennomført og løst.**
+
+
+
+
+
+
+
+
+
+
 
 
 
